@@ -1,0 +1,27 @@
+command:
+  - "uvicorn"
+  - "main:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+env:
+  - name: DATABRICKS_HOST
+    value: https://YOUR-WORKSPACE.cloud.databricks.com
+  - name: DATABRICKS_WAREHOUSE_ID
+    value_from: sql-warehouse
+  - name: WARWICK_CATALOG
+    value: your_catalog
+  - name: WARWICK_SCHEMA
+    value: your_schema
+  - name: WARWICK_MODEL_ENDPOINT
+    value: databricks-meta-llama-3-3-70b-instruct
+resources:
+  - name: sql-warehouse
+    sql_warehouse:
+      id: "YOUR-WAREHOUSE-ID"
+      permission: CAN_USE
+  - name: model-serving
+    serving_endpoint:
+      name: "databricks-meta-llama-3-3-70b-instruct"
+      permission: CAN_QUERY
